@@ -57,6 +57,146 @@ Through this project, I want to practice form validation for numbers, working wi
 - Bank or card integration.
 - Financial advice or predictions.
 - User accounts, login, and passwords.
-- Backend server or database (will follow as soon as possible).
+- Backend server or database.
 - Recurring transactions.
 - Multiple currencies (all amounts are in lei).
+
+## 3. User journey
+
+### 3.1 First use
+
+1. The user opens the app and sees an empty Dashboard with a message and an "Add transaction" button.
+2. The button opens a dialog on top of the current page.
+3. The user fills in the type (expense or income), the amount, the category, the date, and an optional description.
+4. If something is invalid, an error message appears under the field and the transaction is not saved.
+5. After saving, the dialog closes, a Snackbar says "Transaction saved", and the table, summary cards, and progress bars update.
+
+### 3.2 Normal use
+
+1. The user adds expenses and incomes during the month.
+2. On the Dashboard, the user sees the balance, total income, total spending, and a progress bar for each spending category.
+3. The user picks another month from a dropdown to see how that month looked.
+
+### 3.3 Finding and fixing a transaction
+
+1. On the Transactions page, the user filters by month, category, type, or search text.
+2. The user opens a transaction to see its details.
+3. The user edits it (same dialog, fields already filled in) or deletes it.
+4. Before deleting, a confirmation dialog appears. After deleting, a Snackbar confirms it.
+5. All totals update immediately.
+
+### 3.4 Invalid or missing data
+
+1. If the user opens `/transactions/xyz` and the id does not exist, a "Transaction not found" message with a "Back to transactions" button is shown.
+
+## 4. Application structure
+
+### 4.1 Routes
+
+- `/` : Dashboard (month dropdown, summary cards, category progress bars).
+- `/transactions` : filters, table, and the add/edit dialog.
+- `/transactions/:id` : detail view for one transaction, with edit and delete buttons.
+- `*` : "Page not found".
+
+There is no separate History page, because the Transactions page already lists every entry.
+
+### 4.2 Reusable components
+
+- `NavBar` (menu on the left on desktop, hamburger menu on small screens), `SummaryCard`, `CategoryProgress`, `TransactionTable`, `TransactionForm` (used for both add and edit), `FilterBar`, `ConfirmDialog`, `EmptyState`.
+
+### 4.3 Shared and local state
+
+- Shared: the list of transactions, because Dashboard, Transactions, and Detail all need it. It is saved in localStorage.
+- Local to a page: the selected month (Dashboard), the filters (Transactions), and whether the dialog is open.
+- Totals, category totals, and filtered lists are not stored. They are calculated from the list, because they depend on what the user enters. This gives one source of truth and nothing can get out of sync.
+
+### 4.4 Feedback to the user
+
+- Validation errors: text under the field.
+- Confirmations (saved, deleted): Snackbar.
+
+## 5. Data model
+
+### 5.1 Transaction
+
+| Field         | Type                      | Why it exists                                                                 |
+| ------------- | ------------------------- | ----------------------------------------------------------------------------- |
+| `id`          | string                    | identifies which transaction is edited, deleted, or opened in the detail view |
+| `type`        | `"income"` or `"expense"` | needed for balance and totals                                                 |
+| `amount`      | number                    | the value in lei                                                              |
+| `category`    | string                    | used for filtering and category totals                                        |
+| `date`        | string `YYYY-MM-DD`       | used to group by month                                                        |
+| `description` | string                    | optional note                                                                 |
+
+Example:
+`{ "id": "a1", "type": "expense", "amount": 49.99, "category": "Subscriptions", "date": "2026-12-02", "description": "Music app" }`
+
+### 5.2 Fixed categories
+
+- Expenses: Food, Bills, Subscriptions, Transport, Health, Shopping, Entertainment, Other.
+- Income: Salary, Gifts, Other income.
+
+### 5.3 Validation rules
+
+- Amount: required, greater than 0, at most 2 decimals. A comma is accepted and converted to a dot before validation (for example "12,50" becomes 12.50). This conversion is done in a validation function in `src/utils/`, not in the component. Thousands separators ("1.234,50") are not accepted and show an error. The input uses `inputMode="decimal"` so mobile phones show a numeric keyboard.
+- Type and category: required, and the category must belong to the chosen type.
+- Date: required, valid, and not in the future.
+- Description: optional, with a maximum length of 60 characters.
+
+## 6. Data source
+
+- All data is stored in the browser with localStorage, under one key called `transactions`. There is no API and no backend.
+- The app starts with an empty list (no seed data).
+- No loading screen is needed, because localStorage is read instantly when the app starts.
+- Empty state (no transactions at all): a message and an "Add transaction" button.
+- Empty state (filters return nothing): a message saying "Nothing found".
+- Error state: if the saved data is corrupted or is not valid JSON, the app starts with an empty list and shows a warning instead of crashing.
+
+## 7. Interface plan
+
+- Colors: green as the main color with dark elements. Income shown in green, expenses in red.
+- Dashboard layout: an overview of the current month, the month dropdown on the left and "Add transaction" button on the right; summary cards (balance, income, spending); a progress bar for each spending category.
+  Transactions layout: filter bar (month, category, type, search), then the table.
+- Mobile: summary cards are stacked, the table scrolls horizontally, and the navigation becomes a hamburger menu.
+- Planned Material UI components: `AppBar` and `Drawer` (navigation, hamburger menu), `Card` (summaries), `LinearProgress` (categories), `Table` (transactions), `TextField` and `Select` (form and filters), `Dialog` (add/edit and delete confirmation), `Snackbar` (confirmations), `Button`, `IconButton`.
+- Amounts are formatted in lei with `Intl.NumberFormat("ro-RO", { style: "currency", currency: "RON" })`.
+
+## 8. Accessibility plan
+
+- Every form field has a visible label.
+- Validation errors are written as text under the field, not shown only with a red color. Alert pop-ups are not used for errors.
+- Keyboard: the whole app, including the form, filters, table actions and dialogs, can be used with Tab, Enter and Escape. When a dialog opens, focus moves to its first field. When it closes, focus returns to the button that opened it.
+- Each progress bar has text next to it with the category name and the percentage.
+- Income and expense are also shown with a sign (+ or −) and text, not only with color.
+- Each page has one `h1`, and icon buttons have an `aria-label`.
+- Text colors keep enough contrast against their background.
+
+## 9. Testing plan
+
+Manual testing, repeated before submission:
+
+- Main journeys: add a transaction, edit it, delete it, refresh the page and check it is still there, and navigate between all pages.
+- Invalid amounts: empty, 0, negative, letters. Also 3 decimals, a very large number, and a number with a comma ("12,50").
+- Filters: each one alone and combined, and a search with no result.
+- Totals: calculate the balance, income, spending and category totals by hand on at least 10 transactions and compare them with the app.
+- Edge cases: empty app, a month with no transactions, a wrong id in the URL, corrupted localStorage.
+- Desktop and mobile widths, and no console errors.
+- Fresh clone: `npm install`, `npm run dev` and `npm run build`.
+
+## 10. Task breakdown
+
+Order of building: setup, `useLocalStorage`, form, table, filters, Dashboard layout.
+
+- Thursday: finish `plan.md` and the sketches, then commit.
+- Friday: Vite + React + Material UI + router setup, folder structure, `useLocalStorage`, form with validation, table, edit and delete.
+- Saturday: filters, derived totals, Dashboard with progress bars, detail page, empty and error states.
+- Sunday : responsive layout, accessibility check, cleanup, README, screenshots, final check on a fresh clone.
+- Optional, only if time remains: theme switch, table sorting, CSV export.
+
+## 11. Changes during development
+
+_To be completed during development._
+
+## 12. Completion evidence
+
+_To be completed at the end: desktop and mobile screenshots and a comparison between the plan and the final result._
