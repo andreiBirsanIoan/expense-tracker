@@ -1,5 +1,5 @@
 const MAX_AMOUNT = 1_000_000_000;
-
+import { CATEGORIES_BY_TYPE } from "../constants/expenseCategories";
 export function parseAmount(rawValue) {
   const text = String(rawValue ?? "").trim();
 
@@ -38,7 +38,6 @@ export function parseAmount(rawValue) {
 
   return { value };
 }
-import { CATEGORIES_BY_TYPE } from "../constants/categories";
 
 export function validateTransaction({
   type,

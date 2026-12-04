@@ -19,7 +19,7 @@ function AppLayout({children}) {
       <Toolbar />
       <List>
         {destinations.map(({ label, icon, path }) => (
-          <ListItemButton key={label} component={NavLink} to={path}  onClick={()=>setMobileOpen(false)}>
+          <ListItemButton key={label} component={NavLink} to={path} end={path==="/"} onClick={()=>setMobileOpen(false)}>
             <ListItemIcon>{icon}</ListItemIcon>
             <ListItemText primary={label} />
           </ListItemButton>
@@ -47,7 +47,7 @@ function AppLayout({children}) {
         </Toolbar>
       </AppBar>
 
-      <Box component="nav" aria-label="Main navigation">
+      <Box component="nav" aria-label="Main navigation" sx={{ width: { sm: drawerWidth }, flexShrink: { sm: 0}}}>
         <Drawer
           variant="temporary"
           open={mobileOpen}
