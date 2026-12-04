@@ -1,0 +1,64 @@
+import{
+    TableContainer,
+    Table,
+    TableHead,
+    TableBody,
+    TableRow,
+    TableCell,
+    Paper,
+    IconButton,
+    Stack,
+    Typography
+} from '@mui/material';
+import{ Edit , Delete } from '@mui/icons-material';
+import { Link } from 'react-router-dom';
+import { formatCurrency } from '../utils/format';
+function TransactionTable({transactions,onEdit,onDelete}){
+    return(
+    <TableContainer component={Paper} sx={{overflowX:"auto"}}>
+        <Table aria-label="Transactions">
+            <TableHead>
+                <TableRow>
+                    <TableCell>Date</TableCell>
+                    <TableCell>Description</TableCell>
+                    <TableCell>Category</TableCell>
+                    <TableCell>Type</TableCell>
+                    <TableCell align="right">Amount</TableCell>
+                    <TableCell align="right">Actions</TableCell>
+                </TableRow>
+                </TableHead>
+                <TableBody>
+                    {transactions.map((t)=>(
+                            <TableRow key={t.id} hover>
+                                <TableCell>{t.date}</TableCell>
+                                <TableCell>
+                                    <Link to={`/transactions/${t.id}`}>
+                                        {t.description || "No description"}
+                                    </Link>
+                                </TableCell>
+                                <TableCell>{t.category}</TableCell>
+                                <TableCell>{t.type=="income"?"Income":"Expense"}</TableCell>
+                                <TableCell align="right">
+                                    <Typography component="span" sx={{color:t.type=="income"?"success.main":"error.main"}}>
+                                        {t.type==="income" ? "+" : "-"} {formatCurrency(t.amount)}
+                                    </Typography>
+                                </TableCell>
+                                <TableCell align="right">
+                                    <Stack direction="row" justifyContent="flex-end">
+                                        <IconButton aria-label="Edit transaction" onClick={()=>onEdit(t)}>
+                                            <Edit />
+                                        </IconButton>
+                                        <IconButton color="error" aria-label="Delete transaction" onClick={()=>onDelete(t.id)}>
+                                            <Delete />
+                                        </IconButton>
+                                    </Stack>
+                                </TableCell>
+                            </TableRow>
+                    )
+                    )}
+                </TableBody>
+        </Table>
+    </TableContainer>
+    );
+}
+export default TransactionTable;

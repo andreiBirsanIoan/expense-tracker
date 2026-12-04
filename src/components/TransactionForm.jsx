@@ -122,7 +122,7 @@ function handleSubmit(e){
 
       <DialogActions>
         <Button onClick={onClose}>Cancel</Button>
-        <Button type="submit" form="transaction-form" variant="contained">
+        <Button type="submit" form="transaction-form" variant="contained" onClick={handleSubmit}>
           Save
         </Button>
       </DialogActions>

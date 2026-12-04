@@ -1,4 +1,4 @@
-const MAX_AMOUNT = 1_000_000_000;
+const MAX_AMOUNT = 1000000000;
 import { CATEGORIES_BY_TYPE } from "../constants/expenseCategories";
 export function parseAmount(rawValue) {
   const text = String(rawValue ?? "").trim();
@@ -7,17 +7,14 @@ export function parseAmount(rawValue) {
     return { error: "Amount is required." };
   }
 
-  // "1.234,50" -> both separators present -> thousands separator, rejected
   if (text.includes(".") && text.includes(",")) {
     return {
       error: "Use a single decimal separator, without thousands separators.",
     };
   }
 
-  // "12,50" -> "12.50"
   const normalized = text.replace(",", ".");
 
-  // optional minus, digits, optionally a dot followed by digits
   if (!/^-?\d+(\.\d+)?$/.test(normalized)) {
     return { error: "Amount must be a number." };
   }
