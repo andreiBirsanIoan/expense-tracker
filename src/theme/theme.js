@@ -5,9 +5,9 @@ const theme = createTheme({
       main: "#023020",
     },
     success: {
-      main: "#65FA02",
+      main: "#2d6508",
     },
-    fail: {
+    error: {
       main: "#FA1802",
     },
   },
