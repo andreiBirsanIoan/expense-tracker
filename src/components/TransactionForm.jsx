@@ -15,11 +15,11 @@ import { validateTransaction } from "../utils/validation";
 function TransactionForm({ open, onClose, onSave, initialData = null }){
     const today = new Date().toLocaleDateString("sv-SE"); 
 
-    const [type, setType] = useState("expense");
-    const [amount, setAmount] = useState("");
-    const [category, setCategory] = useState("");
-    const [date, setDate] = useState(today);
-    const [description, setDescription] = useState("");
+    const [type, setType] = useState(initialData?.type ?? "expense");
+    const [amount, setAmount] = useState(initialData ? String(initialData.amount) : "");
+    const [category, setCategory] = useState(initialData?.category ?? "");
+    const [date, setDate] = useState(initialData?.date ?? today);
+    const [description, setDescription] = useState(initialData?.description ?? "");
     const [errors, setErrors] = useState({});
 
 function handleSubmit(e){
