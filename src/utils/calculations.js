@@ -47,3 +47,19 @@ export function calculateCategoryTotals(transactions) {
     }))
     .sort((a, b) => b.amount - a.amount);
 }
+export function calculateSummary(transactions) {
+  let income = 0;
+  let expense = 0;
+  for (const t of transactions) {
+    if (t.type === "income") {
+      income += t.amount;
+    } else if (t.type === "expense") {
+      expense += t.amount;
+    }
+  }
+  income = Math.round(income * 100) / 100;
+  expense = Math.round(expense * 100) / 100;
+  let balance = income - expense;
+  balance = Math.round(balance * 100) / 100;
+  return { income, expense, balance };
+}
