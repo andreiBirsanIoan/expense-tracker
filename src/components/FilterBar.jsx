@@ -1,8 +1,9 @@
 import { MenuItem, Stack, TextField } from "@mui/material"
-import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from "../constants/expenseCategories";
+import { EXPENSE_CATEGORIES, INCOME_CATEGORIES, CATEGORIES_BY_TYPE } from "../constants/expenseCategories";
 import { monthLabel } from "../utils/format";
 const ALL_CATEGORIES = [...EXPENSE_CATEGORIES, ...INCOME_CATEGORIES];
 function FilterBar({ filters, onChange, months }) {
+  const categories = filters.type ? CATEGORIES_BY_TYPE[filters.type] : ALL_CATEGORIES;
   return (
     <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ mb: 3 }}>
      <TextField
@@ -25,7 +26,7 @@ function FilterBar({ filters, onChange, months }) {
         size="small"
         label="Type"
         value={filters.type}
-        onChange={(e) => onChange({ ...filters, type: e.target.value })}
+        onChange={(e) => onChange({ ...filters, type: e.target.value, category:"" })}
         sx={{ minWidth: 130 }}
       >
         <MenuItem value="">All types</MenuItem>
@@ -41,7 +42,7 @@ function FilterBar({ filters, onChange, months }) {
         sx={{ minWidth: 170 }}
       >
       <MenuItem value="">All categories</MenuItem>
-      {ALL_CATEGORIES.map((c)=>(
+      {categories.map((c)=>(
         <MenuItem key={c} value={c}>
             {c}
         </MenuItem>

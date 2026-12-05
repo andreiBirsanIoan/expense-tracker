@@ -49,10 +49,10 @@ function handleSubmit(e){
 }
 
   return (
-    <Dialog open={open} onClose={onClose} fullWidth maxWidth="xs">
+    <Dialog open={open} onClose={onClose} fullWidth maxWidth="xs" slotProps={{ paper: { component: "form", onSubmit: handleSubmit, noValidate: true } }}>
       <DialogTitle>{initialData ? "Edit transaction" : "Add transaction"}</DialogTitle>
 
-      <DialogContent component="form" id="transaction-form" onSubmit={handleSubmit} noValidate>
+      <DialogContent >
         <Stack spacing={2} sx={{ mt: 1 }}>
           <TextField
             select
@@ -122,7 +122,7 @@ function handleSubmit(e){
 
       <DialogActions>
         <Button onClick={onClose}>Cancel</Button>
-        <Button type="submit" form="transaction-form" variant="contained" onClick={handleSubmit}>
+        <Button type="submit" variant="contained">
           Save
         </Button>
       </DialogActions>

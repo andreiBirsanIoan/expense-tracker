@@ -1,5 +1,6 @@
-const MAX_AMOUNT = 1000000000;
 import { CATEGORIES_BY_TYPE } from "../constants/expenseCategories";
+const MAX_AMOUNT = 1000000000;
+
 export function parseAmount(rawValue) {
   const text = String(rawValue ?? "").trim();
 
