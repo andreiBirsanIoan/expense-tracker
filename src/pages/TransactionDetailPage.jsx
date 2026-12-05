@@ -1,9 +1,17 @@
-import {Link, useParams} from "react-router";
+import { useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { Box, Button, Card, CardContent, Typography } from "@mui/material";
+import TransactionForm from "../components/TransactionForm";
+import ConfirmDialog from "../components/ConfirmDialog";
 import { formatCurrency } from "../utils/format";
-function TransactionDetail({ transactions }){
-    const{id}=useParams();
-    const transaction=transactions.find((t)=>t.id===id);
+
+function TransactionDetail({ transactions, onUpdateTransaction, onDeleteTransaction }){
+    const { id } = useParams();
+    const navigate = useNavigate();
+    const [editOpen, setEditOpen] = useState(false);
+    const [deleteOpen, setDeleteOpen] = useState(false);
+
+    const transaction = transactions.find((t) => t.id === id);
 
     if (!transaction) {
     return (
@@ -14,8 +22,8 @@ function TransactionDetail({ transactions }){
         <Typography sx={{ mb: 2 }}>
           This transaction does not exist or was deleted.
         </Typography>
-        <Button variant="contained" component={Link} to="/transactions">
-          Back to transactions
+        <Button component={Link} to="/transactions">
+            Back to transactions
         </Button>
       </Box>
     );
@@ -55,10 +63,37 @@ function TransactionDetail({ transactions }){
           ))}
         </CardContent>
       </Card>
-
-      <Button component={Link} to="/transactions">
-        Back to transactions
+      <Button variant="contained" onClick={() => setEditOpen(true)} sx={{ mr: 2 }}>
+            Edit
       </Button>
+      <Button variant="outlined" color="error" onClick={() => setDeleteOpen(true)} sx={{ mr: 2 }}>
+            Delete
+      </Button>
+      <Button component={Link} to="/transactions">
+            Back to transactions
+      </Button>
+      <Button component={Link} to="/transactions">
+            Back to transactions
+      </Button>
+      {editOpen && (
+        <TransactionForm
+          open={editOpen}
+          onClose={() => setEditOpen(false)}
+          onSave={(data) => onUpdateTransaction(transaction.id, data)}
+          initialData={transaction}
+        />
+      )}
+
+      <ConfirmDialog
+        open={deleteOpen}
+        title="Delete transaction"
+        message="Are you sure you want to delete this transaction?"
+        onCancel={() => setDeleteOpen(false)}
+        onConfirm={() => {
+          onDeleteTransaction(transaction.id);
+          navigate("/transactions");
+        }}
+      />
     </Box>
   );
 }
