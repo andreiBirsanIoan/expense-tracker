@@ -25,6 +25,7 @@ function Dashboard({ transactions, onAddTransaction }) {
   const months = getAvailableMonths(transactions);
   const monthTransactions = filterTransactions(transactions, { month: selectedMonth });
   const summary = calculateSummary(monthTransactions);
+  console.log(summary);
   const categories = calculateCategoryTotals(monthTransactions);
 
   const addButton = (
@@ -77,7 +78,7 @@ function Dashboard({ transactions, onAddTransaction }) {
           <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ mb: 4 }}>
             <SummaryCard title="Balance" amount={summary.balance} kind="balance" />
             <SummaryCard title="Income" amount={summary.income} kind="income" />
-            <SummaryCard title="Spending" amount={summary.expenses} kind="expense" />
+            <SummaryCard title="Spending" amount={summary.expense} kind="expense" />
           </Stack>
 
           <Typography variant="h5" component="h2" gutterBottom>
