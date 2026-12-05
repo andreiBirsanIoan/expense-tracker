@@ -46,7 +46,10 @@ function App() {
       <Snackbar
         open={Boolean(snackbarMessage)}
         autoHideDuration={3000}
-        onClose={() => setSnackbarMessage("")}
+        onClose={(_, reason) => {
+            if (reason === "clickaway") return;
+            setSnackbarMessage("");
+        }}
         message={snackbarMessage}
       />
     </AppLayout>
