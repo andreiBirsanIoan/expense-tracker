@@ -19,7 +19,11 @@ function AppLayout({children}) {
       <Toolbar />
       <List>
         {destinations.map(({ label, icon, path }) => (
-          <ListItemButton key={label} component={NavLink} to={path} end={path==="/"} onClick={()=>setMobileOpen(false)}>
+          <ListItemButton key={label} component={NavLink} to={path} end={path==="/"} onClick={()=>setMobileOpen(false)}
+              sx={{
+            "&.active": { bgcolor: "action.selected" },
+            "&.active .MuiListItemText-primary": { fontWeight: 600 },
+          }}>
             <ListItemIcon>{icon}</ListItemIcon>
             <ListItemText primary={label} />
           </ListItemButton>
