@@ -1,0 +1,61 @@
+import { MenuItem, Stack, TextField } from "@mui/material"
+import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from "../constants/expenseCategories";
+import { monthLabel } from "../utils/format";
+const ALL_CATEGORIES = [...EXPENSE_CATEGORIES, ...INCOME_CATEGORIES];
+function FilterBar({ filters, onChange, months }) {
+  return (
+    <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ mb: 3 }}>
+     <TextField
+        select
+        size="small"
+        label="Month"
+        value={filters.month}
+        onChange={(e) => onChange({ ...filters, month: e.target.value })}
+        sx={{ minWidth: 170 }}
+      >
+        <MenuItem value="">All months</MenuItem>
+        {months.map((m) => (
+          <MenuItem key={m} value={m}>
+            {monthLabel(m)}
+          </MenuItem>
+        ))}
+      </TextField>
+     <TextField
+        select
+        size="small"
+        label="Type"
+        value={filters.type}
+        onChange={(e) => onChange({ ...filters, type: e.target.value })}
+        sx={{ minWidth: 130 }}
+      >
+        <MenuItem value="">All types</MenuItem>
+        <MenuItem value="expense">Expense</MenuItem>
+        <MenuItem value="income">Income</MenuItem>
+      </TextField>
+     <TextField
+      select
+        size="small"
+        label="Category"
+        value={filters.category}
+        onChange={(e) => onChange({ ...filters, category: e.target.value })}
+        sx={{ minWidth: 170 }}
+      >
+      <MenuItem value="">All categories</MenuItem>
+      {ALL_CATEGORIES.map((c)=>(
+        <MenuItem key={c} value={c}>
+            {c}
+        </MenuItem>
+      ))}
+    </TextField>
+      <TextField
+        size="small"
+        label="Search"
+        value={filters.search}
+        onChange={(e) => onChange({ ...filters, search: e.target.value })}
+        sx={{ flexGrow: 1 }}
+      />
+    </Stack>
+  );
+}
+
+export default FilterBar;
