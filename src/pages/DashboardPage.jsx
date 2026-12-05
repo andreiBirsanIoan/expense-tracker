@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Box, Button, MenuItem, Stack, TextField, Typography } from "@mui/material";
+import { monthLabel } from "../utils/format";
 import SummaryCard from "../components/SummaryCard";
 import CategoryProgress from "../components/CategoryProgress";
 import TransactionForm from "../components/TransactionForm";
@@ -10,12 +11,7 @@ import {
   getAvailableMonths,
 } from "../utils/calculations";
 
-function monthLabel(month) {
-  return new Date(`${month}-01`).toLocaleDateString("en-GB", {
-    month: "long",
-    year: "numeric",
-  });
-}
+
 
 function Dashboard({ transactions, onAddTransaction }) {
   const [selectedMonth, setSelectedMonth] = useState(
@@ -25,7 +21,6 @@ function Dashboard({ transactions, onAddTransaction }) {
   const months = getAvailableMonths(transactions);
   const monthTransactions = filterTransactions(transactions, { month: selectedMonth });
   const summary = calculateSummary(monthTransactions);
-  console.log(summary);
   const categories = calculateCategoryTotals(monthTransactions);
 
   const addButton = (
@@ -54,6 +49,7 @@ function Dashboard({ transactions, onAddTransaction }) {
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
+              flexWrap:"wrap",
               gap: 2,
               mb: 3,
             }}
