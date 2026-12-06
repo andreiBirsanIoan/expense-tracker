@@ -8,10 +8,11 @@ import{
     Paper,
     IconButton,
     Stack,
-    Typography
+    Typography, 
+    Link as MuiLink
 } from '@mui/material';
 import{ Edit , Delete } from '@mui/icons-material';
-import { Link } from 'react-router-dom';
+import { Link as RouterLink} from 'react-router-dom';
 import { formatCurrency } from '../utils/format';
 function TransactionTable({transactions,onEdit,onDelete}){
     return(
@@ -32,9 +33,9 @@ function TransactionTable({transactions,onEdit,onDelete}){
                             <TableRow key={t.id} hover>
                                 <TableCell>{t.date}</TableCell>
                                 <TableCell>
-                                    <Link to={`/transactions/${t.id}`}>
+                                    <MuiLink component={RouterLink} to={`/transactions/${t.id}`} underline="hover">
                                         {t.description || "No description"}
-                                    </Link>
+                                    </MuiLink>
                                 </TableCell>
                                 <TableCell>{t.category}</TableCell>
                                 <TableCell>{t.type==="income"?"Income":"Expense"}</TableCell>
