@@ -12,7 +12,7 @@ import {
 import { CATEGORIES_BY_TYPE } from "../constants/expenseCategories";
 import { validateTransaction } from "../utils/validation";
 
-function TransactionForm({ open, onClose, onSave, initialData = null }){
+function TransactionFormContent({ open, onClose, onSave, initialData = null }){
     const today = new Date().toLocaleDateString("sv-SE"); 
 
     const [type, setType] = useState(initialData?.type ?? "expense");
@@ -49,7 +49,7 @@ function handleSubmit(e){
 }
 
   return (
-    <Dialog open={open} onClose={onClose} fullWidth maxWidth="xs" slotProps={{ paper: { component: "form", onSubmit: handleSubmit, noValidate: true } }}>
+    <form onSubmit={handleSubmit} noValidate>
       <DialogTitle>{initialData ? "Edit transaction" : "Add transaction"}</DialogTitle>
 
       <DialogContent >
@@ -126,6 +126,18 @@ function handleSubmit(e){
           Save
         </Button>
       </DialogActions>
+    </form>
+  );
+}
+function TransactionForm({ open, onClose, onSave, initialData = null }) {
+  return (
+    <Dialog open={open} onClose={onClose} fullWidth maxWidth="xs">
+      <TransactionFormContent
+        key={initialData?.id ?? "new"}
+        onClose={onClose}
+        onSave={onSave}
+        initialData={initialData}
+      />
     </Dialog>
   );
 }

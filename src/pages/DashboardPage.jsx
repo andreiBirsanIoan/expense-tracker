@@ -68,7 +68,9 @@ function Dashboard({ transactions, onAddTransaction }) {
                 </MenuItem>
               ))}
             </TextField>
-            {addButton}
+            <Button variant="contained" onClick={() => setDialogOpen(true)}>
+              Add transaction
+            </Button>
           </Box>
 
           <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ mb: 4 }}>

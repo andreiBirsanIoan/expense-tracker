@@ -63,18 +63,17 @@ function TransactionDetail({ transactions, onUpdateTransaction, onDeleteTransact
           ))}
         </CardContent>
       </Card>
-      <Button variant="contained" onClick={() => setEditOpen(true)} sx={{ mr: 2 }}>
-            Edit
-      </Button>
-      <Button variant="outlined" color="error" onClick={() => setDeleteOpen(true)} sx={{ mr: 2 }}>
-            Delete
-      </Button>
-      <Button component={Link} to="/transactions">
-            Back to transactions
-      </Button>
-      <Button component={Link} to="/transactions">
-            Back to transactions
-      </Button>
+      <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: "wrap" }}>
+          <Button variant="contained" onClick={() => setEditOpen(true)}>
+                Edit
+          </Button>
+          <Button variant="outlined" color="error" onClick={() => setDeleteOpen(true)}>
+                Delete
+          </Button>
+          <Button component={Link} to="/transactions">
+                Back to transactions
+          </Button>
+      </Stack>
       {editOpen && (
         <TransactionForm
           open={editOpen}
