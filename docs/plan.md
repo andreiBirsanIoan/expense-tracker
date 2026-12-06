@@ -195,8 +195,34 @@ Order of building: setup, `useLocalStorage`, form, table, filters, Dashboard lay
 
 ## 11. Changes during development
 
-_To be completed during development._
-
+- **Maximum amount limit**: Added an upper bound (`1,000,000,000`) in `parseAmount` (`src/utils/validation.js`) so extremely large numbers are rejected with a clear error message instead of causing formatting issues.
+- **Snackbar behavior**: Configured the confirmation `Snackbar` to ignore `"clickaway"` close events so users do not accidentally dismiss `"Transaction saved"` / `"Transaction deleted"` notifications immediately after clicking.
+- **Dialog state and focus return**: Split `TransactionForm` into an outer `Dialog` and an inner `TransactionFormContent` keyed by transaction id so the dialog remains mounted across open/close transitions (preserving MUI's focus return and close animation) while resetting form state cleanly on every open.
+- **Color contrast and responsive adjustments**: Darkened `palette.error.main` to `#C62828` to meet WCAG AA text contrast on white backgrounds, added flex wrapping to page headers and `FilterBar` for tablet/medium widths, and set `minWidth: 0` on the main container so the transactions table scrolls horizontally on mobile without overflowing the viewport.
+- **Template cleanup**: Removed the default Vite stylesheet (`src/index.css`) and unused `public/icons.svg`, relying on MUI `CssBaseline` and `src/theme/theme.js` for consistent styling.
 ## 12. Completion evidence
 
-_To be completed at the end: desktop and mobile screenshots and a comparison between the plan and the final result._
+### Screenshots
+
+#### Desktop
+
+![Dashboard desktop view](screenshots/dashboard-desktop.png)
+![Transactions desktop view](screenshots/transactions-desktop.png)
+
+#### Mobile
+
+![Dashboard mobile view](screenshots/dashboard-mobile.png)
+![Transactions mobile view](screenshots/transactions-mobile.png)
+
+### Plan vs. final result
+
+| Planned area | Status | Notes |
+| --- | --- | --- |
+| CRUD (add, edit, delete) + confirmation & Snackbar | Completed | Available from `/transactions` and `/transactions/:id`, plus quick add from Dashboard. |
+| Form validation (amount, comma decimal, date, category, description) | Completed | Implemented in `src/utils/validation.js` with inline helper text and `inputMode="decimal"`. |
+| Filters (month, type, category, search) & empty states | Completed | Works individually and combined, with dedicated empty and `"Nothing found."` states. |
+| Derived totals & Dashboard progress bars | Completed | Balance, income, spending, and category percentages calculated dynamically in `src/utils/calculations.js` and formatted in RON (`ro-RO`). |
+| Routes (`/`, `/transactions`, `/transactions/:id`, `*`) | Completed | Includes `"Transaction not found"` and `"Page not found"` screens with navigation buttons. |
+| `localStorage` persistence & corruption handling | Completed | Persists under `"transactions"` and displays a warning banner if JSON is invalid or not an array. |
+| Responsive layout & accessibility | Completed | Permanent drawer on desktop, hamburger drawer on mobile, stacked summary cards, horizontal table scroll, WCAG-compliant contrast, keyboard & focus handling. |
+| Optional features (Section 2.2: theme switch, CSV export, budgets, table sorting) | Not implemented | Left out as optional scope for future iterations. |

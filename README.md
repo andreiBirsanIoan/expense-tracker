@@ -1,16 +1,43 @@
-# React + Vite
+# Expense Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple client-side web application for recording personal expenses and income, filtering transactions, and tracking monthly spending by category.
 
-Currently, two official plugins are available:
+Built with React, Vite, Material UI, and React Router, storing all data locally in the browser via `localStorage` (no backend or external accounts required).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Monthly Dashboard (`/`)**: switch between months, view balance, total income, and total spending cards, and inspect spending distribution by category with progress bars.
+- **Transactions List (`/transactions`)**: view all transactions in a responsive table and filter by month, type (expense/income), category, or search text.
+- **Transaction Details (`/transactions/:id`)**: inspect a single transaction, edit it, or delete it with confirmation.
+- **Add / Edit Form with Validation**: validates required fields, positive numbers with up to 2 decimal places (accepts both `.` and `,` as decimal separator, rejects thousands separators), non-future dates, and description length (max 60 characters).
+- **Local Persistence & Error Recovery**: saves transactions under the `transactions` key in `localStorage` and recovers safely with a warning banner if stored data is corrupted.
+- **Responsive & Accessible UI**: desktop permanent sidebar and mobile hamburger drawer, keyboard-accessible dialogs and forms, clear inline error messages, and high-contrast colors with `+`/`−` signs.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- [React](https://react.dev/) 19
+- [Vite](https://vite.dev/) 8
+- [Material UI (MUI)](https://mui.com/) + MUI Icons
+- [React Router](https://reactrouter.com/) 7
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Getting Started
+
+```bash
+git clone https://github.com/andreiBirsanIoan/expense-tracker.git
+cd expense-tracker
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite (by default `http://localhost:5173`).
+
+### Available Scripts
+
+- `npm run dev` — start the development server
+- `npm run build` — create a production build in `dist/`
+- `npm run preview` — preview the production build locally
+- `npm run lint` — run ESLint across the project
+
+## Project Plan & Screenshots
+
+See [docs/plan.md](docs/plan.md) for the full project plan, data model, accessibility and testing checklists, development changes, and desktop/mobile screenshots.
