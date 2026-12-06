@@ -5,7 +5,7 @@ const ALL_CATEGORIES = [...EXPENSE_CATEGORIES, ...INCOME_CATEGORIES];
 function FilterBar({ filters, onChange, months }) {
   const categories = filters.type ? CATEGORIES_BY_TYPE[filters.type] : ALL_CATEGORIES;
   return (
-    <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ mb: 3 }}>
+    <Stack direction={{ xs: "column", sm: "row" }} useFlexGap sx={{ flexWrap: "wrap", mb: 3 }}>
      <TextField
         select
         size="small"
@@ -53,7 +53,7 @@ function FilterBar({ filters, onChange, months }) {
         label="Search"
         value={filters.search}
         onChange={(e) => onChange({ ...filters, search: e.target.value })}
-        sx={{ flexGrow: 1 }}
+        sx={{ flex: { sm: "1 1 200px" } }}
       />
     </Stack>
   );

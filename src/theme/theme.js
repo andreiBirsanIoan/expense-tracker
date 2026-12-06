@@ -8,7 +8,7 @@ const theme = createTheme({
       main: "#2d6508",
     },
     error: {
-      main: "#FA1802",
+      main: "#C62828",
     },
   },
 });

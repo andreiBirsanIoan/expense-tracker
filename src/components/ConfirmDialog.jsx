@@ -14,7 +14,7 @@ function ConfirmDialog({open,title,message,onCancel,onConfirm}){
                 <DialogContentText>{message}</DialogContentText>
             </DialogContent>
                 <DialogActions>
-                    <Button onClick={onCancel}>Cancel</Button>
+                    <Button onClick={onCancel} autoFocus>Cancel</Button>
                     <Button variant="contained" color="error" onClick={onConfirm}>Delete</Button>
                 </DialogActions>
             
