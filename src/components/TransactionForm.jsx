@@ -12,7 +12,7 @@ import {
 import { CATEGORIES_BY_TYPE } from "../constants/expenseCategories";
 import { validateTransaction } from "../utils/validation";
 
-function TransactionFormContent({ open, onClose, onSave, initialData = null }){
+function TransactionFormContent({ onClose, onSave, initialData = null }){
     const today = new Date().toLocaleDateString("sv-SE"); 
 
     const [type, setType] = useState(initialData?.type ?? "expense");

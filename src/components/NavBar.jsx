@@ -72,7 +72,7 @@ function AppLayout({children}) {
 
         <Box
             component="main"
-            sx={{ flexGrow: 1,minwidth:0, p: 3, width: { sm: `calc(100% - ${drawerWidth}px)` } }}
+            sx={{ flexGrow: 1,minWidth:0, p: 3, width: { sm: `calc(100% - ${drawerWidth}px)` } }}
         >
             <Toolbar />
             {children}

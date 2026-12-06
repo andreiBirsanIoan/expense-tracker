@@ -63,7 +63,6 @@ function handleSave(data) {
 )}
      
 
-      {dialogOpen && (
         <TransactionForm
           open={dialogOpen}
           onClose={() => setDialogOpen(false)}
@@ -72,7 +71,6 @@ function handleSave(data) {
           
         />
        
-      )}
       <ConfirmDialog
         open={Boolean(deletingId)}
         title="Delete transaction"

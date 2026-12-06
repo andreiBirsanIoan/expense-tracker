@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Box, Button, MenuItem, Stack, TextField, Typography } from "@mui/material";
 import { monthLabel } from "../utils/format";
+import EmptyState from "../components/EmptyState";
 import SummaryCard from "../components/SummaryCard";
 import CategoryProgress from "../components/CategoryProgress";
 import TransactionForm from "../components/TransactionForm";
@@ -23,11 +24,6 @@ function Dashboard({ transactions, onAddTransaction }) {
   const summary = calculateSummary(monthTransactions);
   const categories = calculateCategoryTotals(monthTransactions);
 
-  const addButton = (
-    <Button variant="contained" onClick={() => setDialogOpen(true)}>
-      Add transaction
-    </Button>
-  );
 
   return (
     <Box>
@@ -36,12 +32,11 @@ function Dashboard({ transactions, onAddTransaction }) {
       </Typography>
 
       {transactions.length === 0 ? (
-        <Box sx={{ textAlign: "center", py: 6 }}>
-          <Typography sx={{ mb: 2 }}>
-            You have no transactions yet. Add your first one to see your monthly summary.
-          </Typography>
-          {addButton}
-        </Box>
+        <EmptyState
+          message="You have no transactions yet. Add your first one to see your monthly summary."
+          actionLabel="Add transaction"
+          onAction={() => setDialogOpen(true)}
+        />
       ) : (
         <>
           <Box
@@ -98,13 +93,11 @@ function Dashboard({ transactions, onAddTransaction }) {
         </>
       )}
 
-      {dialogOpen && (
         <TransactionForm
           open={dialogOpen}
           onClose={() => setDialogOpen(false)}
           onSave={onAddTransaction}
         />
-      )}
     </Box>
   );
 }

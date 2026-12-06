@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { Box, Button, Card, CardContent, Typography } from "@mui/material";
+import { Box, Button, Card, CardContent, Stack, Typography } from "@mui/material";
 import TransactionForm from "../components/TransactionForm";
 import ConfirmDialog from "../components/ConfirmDialog";
 import { formatCurrency } from "../utils/format";
@@ -74,14 +74,12 @@ function TransactionDetail({ transactions, onUpdateTransaction, onDeleteTransact
                 Back to transactions
           </Button>
       </Stack>
-      {editOpen && (
         <TransactionForm
           open={editOpen}
           onClose={() => setEditOpen(false)}
           onSave={(data) => onUpdateTransaction(transaction.id, data)}
           initialData={transaction}
         />
-      )}
 
       <ConfirmDialog
         open={deleteOpen}
