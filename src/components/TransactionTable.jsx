@@ -39,12 +39,12 @@ function TransactionTable({transactions,onEdit,onDelete}){
                                 </TableCell>
                                 <TableCell>{t.category}</TableCell>
                                 <TableCell>{t.type==="income"?"Income":"Expense"}</TableCell>
-                                <TableCell align="right">
+                                <TableCell align="right" sx={{ whiteSpace: "nowrap" }}>
                                     <Typography component="span" sx={{color:t.type==="income"?"success.main":"error.main"}}>
                                         {t.type==="income" ? "+" : "-"} {formatCurrency(t.amount)}
                                     </Typography>
                                 </TableCell>
-                                <TableCell align="right">
+                                <TableCell align="right" sx={{ whiteSpace: "nowrap" }}>
                                     <Stack direction="row" sx={{ justifyContent: "flex-end" }}>
                                         <IconButton aria-label="Edit transaction" onClick={()=>onEdit(t)}>
                                             <Edit />

@@ -37,9 +37,11 @@ function handleSave(data) {
         <Typography variant="h4" component="h1">
           Transactions
         </Typography>
-        <Button variant="contained" onClick={handleOpenAdd}>
-          Add transaction
-        </Button>
+        {transactions.length > 0 && (
+          <Button variant="contained" onClick={handleOpenAdd}>
+            Add transaction
+          </Button>
+        )}
       </Box>
       {transactions.length === 0 ? (
   <EmptyState
